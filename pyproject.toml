@@ -1,0 +1,37 @@
+[project]
+name = "iflow-mcp_fengin-image-gen-server"
+version = "0.1.0"
+description = "基于即梦AI的图像生成MCP服务器"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "fengin"}
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "aiohttp>=3.8.1",
+    "aiofiles>=0.8.0",
+    "requests>=2.26.0",
+    "psutil>=5.8.0",
+    "fastmcp==0.4.1",
+    "mcp==1.2.1",
+    "brotlipy>=0.7.0",
+    "brotli==1.1.0",
+]
+
+[project.scripts]
+iflow-mcp-image-gen-server = "server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["proxy", "."]
